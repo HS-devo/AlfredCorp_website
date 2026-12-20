@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Send, Loader } from 'lucide-react';
-import { supabase } from '../lib/supabase';
+import { TurnstileWidget } from './TurnstileWidget';
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -30,6 +30,10 @@ export function ContactModal({ isOpen, onClose, defaultReason }: ContactModalPro
   const [otherService, setOtherService] = useState('');
   const [linkedinUrl, setLinkedinUrl] = useState('');
   const [message, setMessage] = useState('');
+  const [companyWebsite, setCompanyWebsite] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileReset, setTurnstileReset] = useState(0);
+  const formStartedAtRef = useRef<number>(Date.now());
 
   useEffect(() => {
     if (isOpen) {
@@ -50,6 +54,10 @@ export function ContactModal({ isOpen, onClose, defaultReason }: ContactModalPro
       setOtherService('');
       setLinkedinUrl('');
       setMessage('');
+      setCompanyWebsite('');
+      setTurnstileToken('');
+      setTurnstileReset((n) => n + 1);
+      formStartedAtRef.current = Date.now();
 
       if (defaultReason) {
         setContactReason(defaultReason);
@@ -96,68 +104,34 @@ export function ContactModal({ isOpen, onClose, defaultReason }: ContactModalPro
         payload.message = message;
       }
 
-      const messageParts: string[] = [];
-      if (payload.contactReason) messageParts.push(`Reason: ${payload.contactReason}`);
-      if (payload.role) messageParts.push(`Role: ${payload.role}`);
-      if (payload.phone) messageParts.push(`Phone: ${payload.phone}`);
-      if (payload.companyName) messageParts.push(`Company: ${payload.companyName}`);
-      if (payload.website) messageParts.push(`Website: ${payload.website}`);
-      if (payload.expectedUsers) messageParts.push(`Expected users: ${payload.expectedUsers}`);
-      if (payload.projectScope) messageParts.push(`Project scope: ${payload.projectScope}`);
-      if (payload.projectSuccess) messageParts.push(`Success looks like: ${payload.projectSuccess}`);
-      if (payload.additionalNote) messageParts.push(`Additional note: ${payload.additionalNote}`);
-      if (payload.professionalService) messageParts.push(`Service type: ${payload.professionalService}`);
-      if (payload.otherService) messageParts.push(`Other service: ${payload.otherService}`);
-      if (payload.linkedinUrl) messageParts.push(`LinkedIn: ${payload.linkedinUrl}`);
-      if (payload.message) messageParts.push(`Message: ${payload.message}`);
+      if (!turnstileToken) {
+        setErrorMessage('Please complete the verification check.');
+        setSubmitting(false);
+        return;
+      }
 
-      const { error: supabaseError } = await supabase
-        .from('alfredcorp_contact_submissions')
-        .insert({
-          name:                  payload.name                || '',
-          email:                 payload.email               || '',
-          role:                  payload.role                || '',
-          contact_reason:        payload.contactReason       || '',
-          message:               messageParts.join('\n'),
-          phone:                 payload.phone               || '',
-          company_name:          payload.companyName         || '',
-          website:               payload.website             || '',
-          expected_users:        Number(payload.expectedUsers) || 0,
-          project_scope:         payload.projectScope        || '',
-          project_success:       payload.projectSuccess      || '',
-          additional_note:       payload.additionalNote      || '',
-          professional_service:  payload.professionalService || '',
-          other_service:         payload.otherService        || '',
-          linkedin_url:          payload.linkedinUrl         || '',
-        });
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...payload,
+          companyWebsite,
+          formStartedAt: formStartedAtRef.current,
+          turnstileToken,
+        }),
+      });
 
-      if (supabaseError) {
-        console.warn('Supabase contact insert failed, triggering fallback notification:', supabaseError);
-        await fetch('/api/fallback-notify', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            type: 'contact',
-            payload: payload
-          }),
-        }).catch(err => console.error('Fallback notify failed:', err));
-      } else {
-        fetch('/api/contact/notify', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name: payload.name,
-            email: payload.email,
-            message: messageParts.join('\n'),
-          }),
-        }).catch((err) => console.warn('Confirmation email failed (non-blocking):', err));
+      const body = (await res.json().catch(() => ({}))) as { error?: string };
+      if (!res.ok) {
+        setTurnstileReset((n) => n + 1);
+        throw new Error(body.error || 'Unable to send message right now.');
       }
 
       setSubmitted(true);
     } catch (err) {
       console.error("Contact Form submit error:", err);
       const errMsg = err instanceof Error ? err.message : String(err);
-      setErrorMessage(`Unable to save message: ${errMsg}`);
+      setErrorMessage(errMsg);
     } finally {
       setSubmitting(false);
     }
@@ -452,10 +426,29 @@ export function ContactModal({ isOpen, onClose, defaultReason }: ContactModalPro
                       </div>
                     )}
 
+                    <input
+                      type="text"
+                      name="companyWebsite"
+                      value={companyWebsite}
+                      onChange={(e) => setCompanyWebsite(e.target.value)}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="sr-only"
+                    />
+
+                    <div className="mt-4">
+                      <TurnstileWidget
+                        action="contact"
+                        onToken={setTurnstileToken}
+                        resetSignal={turnstileReset}
+                      />
+                    </div>
+
                     <button
                       type="submit"
-                      disabled={submitting}
-                      className="btn-primary w-full py-4 rounded-sm font-mono text-xs uppercase tracking-widest mt-6 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                      disabled={submitting || !turnstileToken}
+                      className="btn-primary w-full py-4 rounded-sm font-mono text-xs uppercase tracking-widest mt-4 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {submitting ? (
                         <>

@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { X, Loader } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { supabase } from '../lib/supabase';
+import { TurnstileWidget } from './TurnstileWidget';
 
 interface WaitlistModalProps {
   isOpen: boolean;
@@ -35,6 +35,20 @@ export function WaitlistModal({ isOpen, onClose }: WaitlistModalProps) {
   const [otherService, setOtherService] = useState('');
   const [workflowContext, setWorkflowContext] = useState('');
   const [source, setSource] = useState('');
+  const [companyWebsite, setCompanyWebsite] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileReset, setTurnstileReset] = useState(0);
+  const formStartedAtRef = useRef<number>(Date.now());
+
+  useEffect(() => {
+    if (isOpen) {
+      setErrorMessage(null);
+      setCompanyWebsite('');
+      setTurnstileToken('');
+      setTurnstileReset((n) => n + 1);
+      formStartedAtRef.current = Date.now();
+    }
+  }, [isOpen]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -42,39 +56,36 @@ export function WaitlistModal({ isOpen, onClose }: WaitlistModalProps) {
     setErrorMessage(null);
 
     try {
-      const { error: supabaseError } = await supabase
-        .from('alfredcorp_waitlist_requests')
-        .insert({
-          name:             name,
-          email:            email,
-          phone:            phone,
-          role:             role,
-          company_name:     companyName,
-          company_size:     companySize,
-          services:         selectedServices.join(', '),
-          other_service:    selectedServices.includes('Other') ? otherService : '',
-          workflow_context: selectedServices.length > 0 ? workflowContext : '',
-          source:           source,
-        });
+      if (!turnstileToken) {
+        setErrorMessage('Please complete the verification check.');
+        setSubmitting(false);
+        return;
+      }
 
-      if (supabaseError) {
-        console.warn('Supabase waitlist insert failed, triggering fallback notification:', supabaseError);
-        await fetch('/api/fallback-notify', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            type: 'waitlist',
-            payload: {
-              name, email, phone, role, companyName, companySize, selectedServices, otherService, workflowContext, source
-            }
-          }),
-        }).catch(err => console.error('Fallback notify failed:', err));
-      } else {
-        fetch('/api/waitlist/notify', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, email }),
-        }).catch((err) => console.warn('Waitlist confirmation email failed (non-blocking):', err));
+      const res = await fetch('/api/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          role,
+          companyName,
+          companySize,
+          selectedServices,
+          otherService: selectedServices.includes('Other') ? otherService : '',
+          workflowContext: selectedServices.length > 0 ? workflowContext : '',
+          source,
+          companyWebsite,
+          formStartedAt: formStartedAtRef.current,
+          turnstileToken,
+        }),
+      });
+
+      const body = (await res.json().catch(() => ({}))) as { error?: string };
+      if (!res.ok) {
+        setTurnstileReset((n) => n + 1);
+        throw new Error(body.error || 'Unable to submit request right now.');
       }
 
       setSubmitted(true);
@@ -321,10 +332,29 @@ export function WaitlistModal({ isOpen, onClose }: WaitlistModalProps) {
                       </select>
                     </div>
 
+                    <input
+                      type="text"
+                      name="companyWebsite"
+                      value={companyWebsite}
+                      onChange={(e) => setCompanyWebsite(e.target.value)}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="sr-only"
+                    />
+
+                    <div className="mt-4">
+                      <TurnstileWidget
+                        action="waitlist"
+                        onToken={setTurnstileToken}
+                        resetSignal={turnstileReset}
+                      />
+                    </div>
+
                     <button
                       type="submit"
-                      disabled={submitting}
-                      className="btn-primary w-full py-4 rounded-sm font-mono text-xs uppercase tracking-widest mt-6 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                      disabled={submitting || !turnstileToken}
+                      className="btn-primary w-full py-4 rounded-sm font-mono text-xs uppercase tracking-widest mt-4 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {submitting ? (
                         <>

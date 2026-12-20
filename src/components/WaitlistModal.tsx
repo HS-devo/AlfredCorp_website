@@ -43,7 +43,7 @@ export function WaitlistModal({ isOpen, onClose }: WaitlistModalProps) {
 
     try {
       const { error: supabaseError } = await supabase
-        .from('waitlist_requests')
+        .from('alfredcorp_waitlist_requests')
         .insert({
           name:             name,
           email:            email,

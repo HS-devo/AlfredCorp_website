@@ -112,7 +112,7 @@ export function ContactModal({ isOpen, onClose, defaultReason }: ContactModalPro
       if (payload.message) messageParts.push(`Message: ${payload.message}`);
 
       const { error: supabaseError } = await supabase
-        .from('contact_submissions')
+        .from('alfredcorp_contact_submissions')
         .insert({
           name:                  payload.name                || '',
           email:                 payload.email               || '',

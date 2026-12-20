@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Sitemaps
-Sitemap: https://alfredcorp.ca/sitemap.xml
+Sitemap: https://alfredcorp.com/sitemap.xml

@@ -1,0 +1,26 @@
+{
+  "name": "alfred-corp-website",
+  "account_id": "76c883c6af08b3ae562dbfd1db8a2a36",
+  "compatibility_date": "2026-12-20",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    {
+      "pattern": "alfredcorp.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.alfredcorp.com",
+      "custom_domain": true
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}

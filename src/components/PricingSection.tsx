@@ -1,99 +1,181 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { CheckCircle2, ChevronRight, ArrowRight } from 'lucide-react';
+import { CheckCircle2, ArrowRight } from 'lucide-react';
 
-export function PricingSection({ onRequestInvite, onContactUs }: { onRequestInvite?: () => void, onContactUs?: () => void }) {
+const DESK_SIGNUP_URL = 'https://desk.alfredcorp.com/signup';
+
+export function PricingSection({ onContactUs }: { onContactUs?: () => void }) {
   return (
-    <section id="pricing" className="py-24 bg-carbon border-t border-steel relative bg-grid-pattern">
-      <div className="absolute inset-0 bg-gradient-to-t from-obsidian to-transparent opacity-90 z-0"></div>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl sm:text-4xl font-heading font-bold text-slate-100 tracking-tight mb-4">
-            Flexible Deployment Models
+    <section id="pricing" className="py-16 sm:py-24 bg-zinc-50">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+          <p className="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-3">
+            Simple pricing
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-heading font-bold text-zinc-900 tracking-tight mb-3">
+            Start free. Scale when you need more.
           </h2>
-          <p className="text-lg text-slate-400">
-            Choose the model that fits your operational needs. From fully hosted, to custom deployments on your own infrastructure.
+          <p className="text-sm sm:text-base text-zinc-500">
+            No credit card required, no per-token surprises, and zero vendor lock-in.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6 items-start">
-          {/* Hosted Model Card */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
+        <div className="grid md:grid-cols-3 gap-5 items-stretch">
+          {/* Free Tier — Live */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="bg-carbon rounded-sm p-8 sm:p-10 border border-steel shadow-soft-dark flex flex-col h-full relative overflow-hidden"
+            className="bg-white rounded-2xl p-7 border-2 border-zinc-900 shadow-sm flex flex-col"
           >
-            <div className="scanning-edge"></div>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-              <div>
-                <div className="inline-block px-3 py-1 bg-obsidian text-amber border border-steel rounded font-mono text-[10px] font-bold tracking-widest uppercase mb-3 text-shadow-glow">
-                  Hosted Agents
-                </div>
-                <h3 className="text-2xl font-heading font-bold text-slate-100 uppercase tracking-wide">Per-Task Pricing</h3>
-              </div>
+            <div className="flex items-center justify-between mb-4">
+              <span className="text-xs font-mono uppercase tracking-wider text-zinc-500">
+                Free
+              </span>
+              <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                Live now
+              </span>
             </div>
-            
-            <p className="text-slate-400 mb-8 border-b border-steel pb-8 text-lg">
-               We supply the stack, maintain the agents, and provide the professional for verification.
+            <div className="mb-2">
+              <span className="text-3xl font-heading font-extrabold text-zinc-900">$0</span>
+              <span className="text-sm text-zinc-500 ml-1">/ month</span>
+            </div>
+            <p className="text-sm text-zinc-500 mb-6">
+              Everything you need to replace email attachment chasing. No credit card required.
             </p>
-            
-            <div className="grid sm:grid-cols-2 gap-x-6 gap-y-4 mb-8">
-              <div className="flex gap-3 items-center">
-                <CheckCircle2 className="w-4 h-4 text-amber flex-shrink-0" />
-                <span className="font-mono text-xs text-slate-300">Upfront Task Quotes & Pre-approvals</span>
-              </div>
-              <div className="flex gap-3 items-center">
-                <CheckCircle2 className="w-4 h-4 text-amber flex-shrink-0" />
-                <span className="font-mono text-xs text-slate-300">Detailed Work Logs</span>
-              </div>
-              <div className="flex gap-3 items-center">
-                <CheckCircle2 className="w-4 h-4 text-amber flex-shrink-0" />
-                <span className="font-mono text-xs text-slate-300">Detailed Invoicing & Receipts</span>
-              </div>
-            </div>
 
-            <div className="flex flex-col sm:flex-row items-center gap-4 mt-auto">
-              <button 
-                onClick={onRequestInvite}
-                className="btn-primary w-full sm:w-auto px-6 py-3 rounded font-mono text-xs uppercase tracking-widest transition-all"
-              >
-                 Request Invite
-              </button>
-            </div>
+            <ul className="space-y-2.5 text-sm text-zinc-700 mb-8 flex-1">
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
+                <span>Up to 3 active client workspaces</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
+                <span>Private upload links (no client account)</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
+                <span>25 files per workspace (up to 10 MB each)</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
+                <span>1-click verify or request replacement</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
+                <span>Download files anytime (zero lock-in)</span>
+              </li>
+            </ul>
+
+            <a
+              href={DESK_SIGNUP_URL}
+              className="w-full btn-primary px-5 py-3 rounded-xl text-sm font-medium inline-flex items-center justify-center gap-2 mt-auto"
+            >
+              Create free account
+              <ArrowRight className="w-4 h-4" />
+            </a>
           </motion.div>
 
-          {/* Custom Model Card */}
+          {/* Paid Basic — Coming Soon */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="bg-obsidian border border-steel rounded-sm p-8 sm:p-10 flex flex-col h-full shadow-soft-dark"
+            transition={{ delay: 0.08 }}
+            className="bg-white rounded-2xl p-7 border border-zinc-200 shadow-xs flex flex-col"
           >
-            <div className="inline-block self-start px-3 py-1 bg-carbon text-slate-400 border border-steel rounded font-mono text-[10px] font-bold tracking-widest uppercase mb-4">
-              Custom Agents
-            </div>
-            <h3 className="text-2xl font-heading font-bold text-slate-100 uppercase tracking-wide mb-4">Custom Deployment</h3>
-            <p className="text-slate-400 mb-8 leading-relaxed font-sans">
-               We build the agents to match your custom workflow. Choose between deploying on your infrastructure or ours.
-            </p>
-            
-            <div className="mb-8 mt-auto pt-8 border-t border-steel">
-              <span className="flex items-center gap-2 text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-2">
-                 Pricing Model
+            <div className="flex items-center justify-between mb-4">
+              <span className="text-xs font-mono uppercase tracking-wider text-zinc-500">
+                Basic
               </span>
-              <span className="font-mono text-amber text-sm font-bold bg-carbon border border-steel px-2 py-1 rounded inline-block">Based on scope and complexity.</span>
+              <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-600 border border-zinc-200">
+                Coming soon
+              </span>
             </div>
+            <div className="mb-2">
+              <span className="text-2xl font-heading font-bold text-zinc-900">Per active client</span>
+            </div>
+            <p className="text-sm text-zinc-500 mb-6">
+              For growing Canadian practices syncing client files to their own cloud storage.
+            </p>
 
-            <div className="mt-auto">
-              <button 
-                onClick={onContactUs}
-                className="w-full btn-ghost px-6 py-3 rounded font-mono text-xs uppercase tracking-widest flex justify-center items-center gap-2 transition-all"
-              >
-                 Contact Us <ArrowRight className="w-4 h-4" />
-              </button>
+            <ul className="space-y-2.5 text-sm text-zinc-600 mb-8 flex-1">
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-zinc-400 mt-0.5 shrink-0" />
+                <span>Everything in Free</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-zinc-400 mt-0.5 shrink-0" />
+                <span>More than 3 active client workspaces</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-zinc-400 mt-0.5 shrink-0" />
+                <span>Google Drive, Dropbox &amp; OneDrive sync</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-zinc-400 mt-0.5 shrink-0" />
+                <span>Automated review &amp; status notices</span>
+              </li>
+            </ul>
+
+            <a
+              href={DESK_SIGNUP_URL}
+              className="w-full btn-ghost px-5 py-3 rounded-xl text-sm font-medium inline-flex items-center justify-center gap-2 mt-auto"
+            >
+              Start free to reserve
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </motion.div>
+
+          {/* Paid Plus — AI Playbooks / Custom */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.16 }}
+            className="bg-white rounded-2xl p-7 border border-zinc-200 shadow-xs flex flex-col"
+          >
+            <div className="flex items-center justify-between mb-4">
+              <span className="text-xs font-mono uppercase tracking-wider text-zinc-500">
+                Plus &amp; Custom
+              </span>
+              <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-600 border border-zinc-200">
+                Roadmap
+              </span>
             </div>
+            <div className="mb-2">
+              <span className="text-2xl font-heading font-bold text-zinc-900">Workflow pricing</span>
+            </div>
+            <p className="text-sm text-zinc-500 mb-6">
+              Automated AI playbooks with qualified human verification for compliance-heavy work.
+            </p>
+
+            <ul className="space-y-2.5 text-sm text-zinc-600 mb-8 flex-1">
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-zinc-400 mt-0.5 shrink-0" />
+                <span>Everything in Basic</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-zinc-400 mt-0.5 shrink-0" />
+                <span>Automated completeness &amp; expiry checks</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-zinc-400 mt-0.5 shrink-0" />
+                <span>Structured CSV / Excel exports</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-zinc-400 mt-0.5 shrink-0" />
+                <span>Custom supervised AI workflows</span>
+              </li>
+            </ul>
+
+            <button
+              onClick={onContactUs}
+              className="w-full btn-ghost px-5 py-3 rounded-xl text-sm font-medium inline-flex items-center justify-center gap-2 mt-auto cursor-pointer"
+            >
+              Contact us
+              <ArrowRight className="w-4 h-4" />
+            </button>
           </motion.div>
         </div>
       </div>

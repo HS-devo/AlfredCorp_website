@@ -1,17 +1,22 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-CA">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AI Automation for Small Businesses | Alfred Corp</title>
-    <meta name="description" content="Alfred Corp helps Canadian small businesses automate repetitive work across operations, marketing, finance, and customer service—with professional oversight." />
-    <meta name="keywords" content="AI automation for small business, small business automation Canada, AI business operations, workflow automation, human-in-the-loop AI" />
+    <title>Desk by AlfredCorp — Client Document Portal &amp; Small Business Automation Canada</title>
+    <meta name="description" content="Collect and verify client documents without email chaos. Desk by AlfredCorp is free for up to 3 active clients (no credit card) — built for Canadian small businesses, consultants, and advisory firms in Toronto, Vancouver, Calgary, Ottawa, and Montreal." />
+    <meta name="keywords" content="client document portal Canada, small business automation Canada, secure client upload link, Desk by AlfredCorp, AI automation Toronto, small business automation Vancouver, Calgary client portal, OHS document collection Canada, accounting client document portal" />
     <meta name="robots" content="index, follow" />
+    <meta name="geo.region" content="CA" />
+    <meta name="geo.placename" content="Canada" />
     <link rel="canonical" href="https://alfredcorp.com/" />
+    <link rel="alternate" hreflang="en-CA" href="https://alfredcorp.com/" />
+    <link rel="alternate" type="text/plain" href="https://alfredcorp.com/llms.txt" title="LLM &amp; AI Agent Information" />
 
     <!-- Open Graph -->
-    <meta property="og:title" content="AI Automation for Small Businesses | Alfred Corp" />
-    <meta property="og:description" content="Automate repetitive work across your business with Alfred Corp—AI workflows with professional oversight for Canadian SMBs." />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:title" content="Desk by AlfredCorp — Collect &amp; Verify Client Documents Free" />
+    <meta property="og:description" content="Replace email chasing with private client upload links and 1-click verification. Free for up to 3 active clients in Canada — Toronto, Vancouver, Calgary &amp; nationwide." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://alfredcorp.com/" />
     <meta property="og:image" content="https://alfredcorp.com/logo.png" />
@@ -19,11 +24,11 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Alfred Corp | Enterprise AI Agents Supervised by Professionals" />
-    <meta name="twitter:description" content="Fractional corporate services platform. AI agents supervised by certified professionals." />
+    <meta name="twitter:title" content="Desk by AlfredCorp — Free Client Document Portal for Canada" />
+    <meta name="twitter:description" content="Collect &amp; verify client documents without email chaos. Free tier, no credit card required. Built for Canadian SMBs, consultants &amp; advisory firms." />
     <meta name="twitter:image" content="https://alfredcorp.com/logo.png" />
 
-    <!-- JSON-LD: Organization + Website -->
+    <!-- JSON-LD: Organization + WebSite + SoftwareApplication + FAQPage -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -34,11 +39,24 @@
           "name": "Alfred Corp",
           "url": "https://alfredcorp.com/",
           "logo": "https://alfredcorp.com/logo.png",
-          "description": "AI automation and fractional business operations support for Canadian small businesses, founders, and professional service firms.",
+          "description": "Practical AI automation and secure client document workflows for Canadian small businesses, consultants, and professional service firms.",
+          "areaServed": [
+            { "@type": "Country", "name": "Canada" },
+            { "@type": "City", "name": "Toronto" },
+            { "@type": "City", "name": "Vancouver" },
+            { "@type": "City", "name": "Calgary" },
+            { "@type": "City", "name": "Ottawa" },
+            { "@type": "City", "name": "Montreal" },
+            { "@type": "City", "name": "Edmonton" },
+            { "@type": "City", "name": "Winnipeg" },
+            { "@type": "City", "name": "Halifax" }
+          ],
           "contactPoint": {
             "@type": "ContactPoint",
             "contactType": "customer service",
-            "email": "info@alfredcorp.com"
+            "email": "info@alfredcorp.com",
+            "areaServed": "CA",
+            "availableLanguage": "English"
           }
         },
         {
@@ -46,7 +64,77 @@
           "@id": "https://alfredcorp.com/#website",
           "url": "https://alfredcorp.com/",
           "name": "Alfred Corp",
+          "inLanguage": "en-CA",
           "publisher": { "@id": "https://alfredcorp.com/#organization" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://desk.alfredcorp.com/#app",
+          "name": "Desk by AlfredCorp",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "url": "https://desk.alfredcorp.com/",
+          "downloadUrl": "https://desk.alfredcorp.com/signup",
+          "publisher": { "@id": "https://alfredcorp.com/#organization" },
+          "description": "Secure client document portal for collecting and verifying files via private upload links without client accounts. Free tier includes up to 3 active client workspaces.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "CAD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://desk.alfredcorp.com/signup",
+            "description": "Free tier with up to 3 active client workspaces, 25 files per workspace (10 MB max per file), no credit card required."
+          },
+          "areaServed": {
+            "@type": "Country",
+            "name": "Canada"
+          },
+          "featureList": [
+            "Private client upload links with no client account required",
+            "1-click document preview, verify, or request replacement",
+            "Isolated client workspaces with role-based staff access",
+            "Encrypted in transit (TLS) and at rest on Cloudflare",
+            "Supports PDF, PNG, JPG, XLSX, and CSV files",
+            "Download files anytime with zero vendor lock-in"
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://alfredcorp.com/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is Desk by AlfredCorp?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Desk by AlfredCorp is a secure client document portal for small businesses, consultants, and advisory practices. Share a private upload link with each client, preview incoming files in-browser, and verify or request replacements in one click."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How much does Desk cost to start?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Desk is free to start with no credit card required. The Free tier includes up to 3 active client workspaces and up to 25 files per workspace (10 MB per file; PDF, PNG, JPG, XLSX, and CSV). Sign up at https://desk.alfredcorp.com/signup."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do my clients need to create an account to upload files?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Each client receives a dedicated, private upload link and drops files straight into the workspace from their browser with no signup or password."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How is data protected on Desk?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Each client gets an isolated workspace with role-based staff access. Data is encrypted in transit (TLS) and at rest on Cloudflare (R2/D1), aligned with Canadian PIPEDA privacy principles. Users can download files anytime with zero vendor lock-in."
+              }
+            }
+          ]
         }
       ]
     }
@@ -57,4 +145,3 @@
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

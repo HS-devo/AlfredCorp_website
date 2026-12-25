@@ -1,5 +1,19 @@
 User-agent: *
 Allow: /
 
-# Sitemaps
+# AI & LLM crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Sitemaps & LLM context
 Sitemap: https://alfredcorp.com/sitemap.xml
+# LLM guide: https://alfredcorp.com/llms.txt
